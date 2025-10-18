@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Связаться со мной</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Свяжись со мной</h1>
+
+    <div class="contact-buttons">
+      <!-- Telegram -->
+      <a href="https://t.me/creationforum" target="_blank" class="btn telegram">
+        <span class="btn-text">TELEGRAM</span>
+      </a>
+
+      <!-- Форум -->
+      <a href="https://forum.blackrussia.online/members/creation.3909856/" target="_blank" class="btn forum">
+        <span class="btn-text">Форумный<br>аккаунт</span>
+      </a>
+    </div>
+
+    <div class="feedback-section">
+      <h2>Написать мне</h2>
+      <textarea id="userMessage" placeholder="Введите ваше сообщение..."></textarea>
+      <button id="sendToTelegram">Отправить в Telegram</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('sendToTelegram').addEventListener('click', () => {
+      const text = document.getElementById('userMessage').value.trim();
+      if (!text) {
+        alert('Пожалуйста, введите сообщение.');
+        return;
+      }
+      const encodedText = encodeURIComponent(text);
+      const telegramUrl = `https://t.me/creationforum?text=${encodedText}`;
+      window.open(telegramUrl, '_blank');
+    });
+  </script>
+</body>
+</html>
